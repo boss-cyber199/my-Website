@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RapidFix Mobile Mechanics — Book On-Site Service</title>
+  <style>
+    :root{--bg:#0b0b0c;--card:#0f1112;--accent:#e11d2b;--muted:#9aa1a6;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e9ecef;background:linear-gradient(180deg,#070707 0%,#0c0c0d 100%);-webkit-font-smoothing:antialiased}
+    header{padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#111 0%,#1a1a1b 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .logo span{font-weight:800;color:var(--accent);font-size:20px}
+    h1{margin:0;font-size:20px}
+    .tag{color:var(--muted);font-size:13px}
+
+    main{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:20px;max-width:1100px;margin:0 auto}
+    @media(max-width:960px){main{grid-template-columns:1fr;padding:18px}aside{order:2}section{order:1}}
+
+    .hero{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .hero-top{display:flex;align-items:center;justify-content:space-between}
+    .slogan{font-size:28px;margin:8px 0 6px}
+    .subtitle{color:var(--muted);font-size:14px}
+    .cta-row{display:flex;gap:12px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:var(--accent);color:white;font-weight:600;border:none;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .services{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .service{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;gap:12px}
+    .service input{transform:scale(1.2)}
+    .service .name{font-weight:600}
+    .service .price{color:var(--muted);font-size:13px;margin-left:auto}
+
+    .notes{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* Sidebar / Booking */
+    aside{padding:20px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    .panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    textarea{min-height:80px}
+    .small{font-size:13px;color:var(--muted)}
+
+    .payment-options{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .pay-row{display:flex;gap:8px;align-items:center}
+    .pay-row input{transform:scale(1.1)}
+
+    .summary{margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .sum-line{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)}
+    .total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:6px}
+
+    footer{max-width:1100px;margin:18px auto 60px;padding:20px;text-align:center;color:var(--muted)}
+
+    /* small helpers */
+    .pill{background:#101214;padding:6px 10px;border-radius:999px;font-weight:700}
+    .muted{color:var(--muted)}
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(2,2,2,0.7);display:flex;align-items:center;justify-content:center;z-index:60;visibility:hidden;opacity:0;transition:all .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal-card{background:linear-gradient(180deg,#0f1112,#0b0b0c);padding:18px;border-radius:12px;min-width:320px;max-width:700px;border:1px solid rgba(255,255,255,0.04)}
+
+    .small-muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><span>RF</span></div>
+      <div>
+        <h1>RapidFix Mobile Mechanics</h1>
+        <div class="tag">Pangasinan • On-site vehicle repair</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div class="pill">Contact: 09619941962</div>
+      <div class="tag" style="margin-top:6px">Payments: Bank transfer • GCash • Maya • Credit card</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="slogan">We bring the workshop to your doorstep — fast, reliable, and professional.</div>
+          <div class="subtitle">Transparent pricing • On-site diagnostics • Secure payment options</div>
+        </div>
+        <div style="text-align:right">
+          <div class="pill">Modern & Bold</div>
+          <div class="small-muted" style="margin-top:8px">RapidFix — Pangasinan</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn" id="open-book">Book a Service</button>
+        <button class="btn secondary" id="show-prices">View Price List</button>
+      </div>
+
+      <div class="services" style="margin-top:18px">
+        <!-- services are rendered by JS -->
+      </div>
+
+      <div class="notes">Tip: select one or more services, fill your contact details in the booking panel, choose payment, and click <strong>Confirm Booking</strong>.</div>
+    </section>
+
+    <aside>
+      <div class="panel-h">
+        <div><strong>Booking & Contact</strong></div>
+        <div class="small-muted">Quick booking form</div>
+      </div>
+
+      <form id="booking-form" onsubmit="return false;">
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Juan Dela Cruz" required />
+
+        <label for="phone" style="margin-top:10px">Phone</label>
+        <input id="phone" type="tel" placeholder="09XXXXXXXXX" required />
+
+        <label for="address" style="margin-top:10px">Service address (or landmark)</label>
+        <input id="address" type="text" placeholder="Brgy. XYZ, City, Pangasinan" required />
+
+        <label for="notes" style="margin-top:10px">Additional notes</label>
+        <textarea id="notes" placeholder="Vehicle make/model, issues, preferred time"></textarea>
+
+        <div style="margin-top:12px">
+          <label class="small">Choose payment method</label>
+          <div class="payment-options">
+            <label class="pay-row"><input type="radio" name="payment" value="cash" checked /> Cash (pay on-site)</label>
+            <label class="pay-row"><input type="radio" name="payment" value="bank" /> Bank transfer</label>
+            <label class="pay-row"><input type="radio" name="payment" value="gcash" /> GCash</label>
+            <label class="pay-row"><input type="radio" name="payment" value="maya" /> Maya</label>
+            <label class="pay-row"><input type="radio" name="payment" value="card" /> Credit / Debit Card (demo)</label>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="sum-line"><div class="muted">Selected services</div><div id="count">0</div></div>
+          <div id="selected-services" style="font-size:14px;color:#dfe6e9"></div>
+          <div class="total"><div>Total estimate</div><div id="total">₱0.00</div></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" id="confirm-book">Confirm Booking</button>
+          <button class="btn secondary" id="save-local" type="button">Save Locally</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">We operate within <strong>Pangasinan</strong>. For service outside the area, additional travel fee may apply.</div>
+    </aside>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div id="modal-content"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn secondary" id="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    RapidFix Mobile Mechanics — Pangasinan • Contact: 09619941962 • Built for demo. Save this file as <code>index.html</code> and open in a browser to run locally.
+  </footer>
+
+  <script>
+    // Data - services + sample prices (editable)
+    const SERVICES = [
+      {id:'engine',name:'Engine repair',price:2500},
+      {id:'brakes',name:'Brake service',price:1500},
+      {id:'oil',name:'Oil change',price:600},
+      {id:'battery',name:'Battery replacement',price:2200},
+      {id:'check',name:'Vehicle check-up',price:800},
+      {id:'other',name:'Other mechanical work',price:1200}
+    ];
+
+    const servicesEl = document.querySelector('.services');
+    const selectedServicesEl = document.getElementById('selected-services');
+    const totalEl = document.getElementById('total');
+    const countEl = document.getElementById('count');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+
+    // render services
+    SERVICES.forEach(s => {
+      const div = document.createElement('label');
+      div.className = 'service';
+      div.innerHTML = `
+        <input type="checkbox" data-id="${s.id}" data-price="${s.price}" />
+        <div style="display:flex;flex-direction:column">
+          <div class="name">${s.name}</div>
+          <div class="small-muted" style="font-size:12px">Estimated from ₱${s.price.toLocaleString()}</div>
+        </div>
+        <div class="price">₱${s.price.toLocaleString()}</div>
+      `;
+      servicesEl.appendChild(div);
+    });
+
+    function recalc(){
+      const checked = Array.from(document.querySelectorAll('.service input:checked'));
+      const items = checked.map(i=>({id:i.dataset.id,name:i.parentElement.querySelector('.name').innerText,price:parseFloat(i.dataset.price)}));
+      const subtotal = items.reduce((s,it)=>s+it.price,0);
+      selectedServicesEl.innerHTML = items.length ? items.map(it=>`<div style=\"display:flex;justify-content:space-between;margin-bottom:6px\"><div>${it.name}</div><div class=\"muted\">₱${it.price.toLocaleString()}</div></div>`).join('') : '<div class="muted">No service selected</div>';
+      totalEl.innerText = '₱' + subtotal.toFixed(2);
+      countEl.innerText = items.length;
+      return {items,subtotal};
+    }
+
+    document.body.addEventListener('change',e=>{
+      if(e.target.matches('.service input')) recalc();
+      if(e.target.name==='payment') showPaymentHint();
+    });
+
+    // initial
+    recalc();
+
+    // open booking
+    document.getElementById('open-book').addEventListener('click',()=>{
+      window.scrollTo({top:document.querySelector('aside').offsetTop-20,behavior:'smooth'});
+      document.getElementById('name').focus();
+    });
+
+    // price list modal
+    document.getElementById('show-prices').addEventListener('click',()=>{
+      modalContent.innerHTML = '<h3>Price list (estimates)</h3>'+SERVICES.map(s=>`<div style="display:flex;justify-content:space-between;padding:6px 0"><div>${s.name}</div><div class=\"muted\">₱${s.price.toLocaleString()}</div></div>`).join('')+'<div style="margin-top:10px" class="small-muted">Note: final price depends on vehicle condition and parts.</div>';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('close-modal').addEventListener('click',()=>modal.classList.remove('open'));
+
+    // show payment hint
+    function showPaymentHint(){
+      const v = document.querySelector('input[name=payment]:checked').value;
+      const map = {
+        cash:'Pay the technician in cash at the time of service.',
+        bank:'Bank transfer — Promptly send to your preferred bank. Provide last 4 digits of reference in notes.',
+        gcash:'GCash — Send to 09XXXXXXXX. Please include your name in reference.',
+        maya:'Maya — Send to 09XXXXXXXX or scan QR. Include name in notes.',
+        card:'Card payments are handled via a secure provider. This demo does not process real cards.'
+      };
+      document.querySelectorAll('.pay-hint')?.forEach(n=>n.remove());
+      const el = document.createElement('div');el.className='pay-hint small-muted';el.style.marginTop='8px';el.innerText = map[v] || '';
+      document.querySelector('.payment-options').appendChild(el);
+    }
+    showPaymentHint();
+
+    // Confirm booking (demo)
+    document.getElementById('confirm-book').addEventListener('click',()=>{
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const addr = document.getElementById('address').value.trim();
+      if(!name||!phone||!addr){
+        alert('Please fill name, phone, and service address.');
+        return;
+      }
+      const {items,subtotal} = recalc();
+      if(items.length===0){if(!confirm('No services selected. Send booking as a general request?')) return;}
+      const payment = document.querySelector('input[name=payment]:checked').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const booking = {
+        id: 'RF-'+Date.now(),
+        name,phone,addr,notes,items,subtotal,payment,area:'Pangasinan',created:new Date().toISOString()
+      };
+
+      // Save to localStorage (demo). In production, replace with a POST to your server or Form endpoint.
+      const existing = JSON.parse(localStorage.getItem('rapidfix_bookings')||'[]');
+      existing.push(booking);
+      localStorage.setItem('rapidfix_bookings',JSON.stringify(existing));
+
+      // Build modal content with next steps
+      modalContent.innerHTML = `<h3>Booking received — ${booking.id}</h3>
+        <div style=\"margin-top:8px;\">Thanks ${booking.name}, we saved your booking locally (demo). Below is your booking summary:</div>
+        <div style=\"margin-top:10px;padding:8px;background:#0b0b0b;border-radius:8px\">${booking.items.length?booking.items.map(i=>`<div style=\\"display:flex;justify-content:space-between;margin-bottom:6px\\"><div>${i.name}</div><div class=\\"muted\\">₱${i.price.toLocaleString()}</div></div>`).join(''):'<div class=\\"muted\\">No service selected</div>'}
+        <hr style=\\"border:none;border-top:1px solid rgba(255,255,255,0.03);margin:8px 0\\" />
+        <div style=\\"display:flex;justify-content:space-between;font-weight:700\\"><div>Total</div><div>₱${booking.subtotal.toFixed(2)}</div></div>
+        <div style=\\"margin-top:8px\\"><strong>Payment:</strong> ${booking.payment}</div>
+        <div style=\\"margin-top:6px\\"><strong>Phone:</strong> ${booking.phone}</div>
+        <div style=\\"margin-top:6px\\"><strong>Address:</strong> ${booking.addr}</div>
+        </div>
+        <div style=\\"margin-top:8px\\" class=\\"small-muted\\">Next steps: We recommend contacting the customer (call or GCash/Bank transfer instructions) and confirming schedule. This demo saves data locally only; to receive bookings remotely, connect this form to a server, Google Sheets, or Formspree endpoint.</div>
+        <div style=\\"display:flex;gap:8px;margin-top:10px\\"><button id=\\"download-btn\\" class=\\"btn\\">Download JSON</button><button id=\\"email-me\\" class=\\"btn secondary\\">Copy summary</button></div>
+      `;
+
+      modal.classList.add('open');
+
+      // attach download
+      setTimeout(()=>{
+        const dl = document.getElementById('download-btn');
+        dl.addEventListener('click',()=>{
+          const blob = new Blob([JSON.stringify(booking,null,2)],{type:'application/json'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');a.href=url;a.download=booking.id+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+        });
+        document.getElementById('email-me').addEventListener('click',()=>{
+          navigator.clipboard?.writeText(JSON.stringify(booking,null,2)).then(()=>{
+            alert('Booking summary copied to clipboard.');
+          }).catch(()=>{alert('Copy failed — your browser may not allow clipboard access.')});
+        });
+      },200);
+
+    });
+
+    // Save locally button: exports all bookings
+    document.getElementById('save-local').addEventListener('click',()=>{
+      const all = JSON.parse(localStorage.getItem('rapidfix_bookings')||'[]');
+      if(all.length===0){alert('No saved bookings in local storage.');return}
+      const blob = new Blob([JSON.stringify(all,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='rapidfix_bookings.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    });
+
+    // small: allow prefill phone when user clicks contact pill
+    document.querySelector('.pill').addEventListener('click',()=>{document.getElementById('phone').focus();});
+
+  </script>
+</body>
+</html>
